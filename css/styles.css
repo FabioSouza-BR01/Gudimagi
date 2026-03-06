@@ -5,7 +5,7 @@ html{
     margin: 0 auto;
     line-height: 1.6; /*coloca espacamento, normalmente de 1.6 a 1.8*/
     font-size: clamp(14px, 1.2vw + 0.5rem, 18px);
-    padding-top: 180px;
+    padding-top: 120px; /* Espaço para o cabeçalho fixo */
 }
 
 *,
@@ -33,7 +33,7 @@ html img {
     max-width: 95%;
     margin: 0 auto;
     padding: 15px 20px;
-    height: 120px;
+    height: 100px;
 
     display: flex;
     align-items: center;
@@ -42,7 +42,8 @@ html img {
 
 /* Logo */
 .logo img {
-    height: 300px;
+    height: 90px; /* Altura controlada para o logo */
+    width: auto;
 }
 
 /* Menu */
@@ -120,40 +121,25 @@ figure img {
 
 /* --- Media queries: adapta layout em larguras comuns --- */
 
-/* Tablets pequenos / grandes phones */
-@media (max-width: 900px) {
-  .container {
-    padding: 16px;
-  }
-  .feature-image1 img {
-    max-width: 280px;
-    margin: 0 auto;
-  }
-}
-
-/* Phones */
-@media (max-width: 600px) {
+/* Tablets e Celulares */
+@media (max-width: 768px) {
   html {
-    font-size: 15px; /* leitura confortável */
+    /* A altura do cabeçalho muda, então ajustamos o padding do topo */
+    padding-top: 150px; 
   }
-  .container {
-    padding: 12px;
-  }
-  .feature-image1 img {
-    max-width: 220px;
-  }
-  /* se tiver colunas, vira coluna única */
-  .columns, .grid {
-    display: block;
-  }
-  h1, h2 {
-    padding: 0 8px;
-  }
-}
 
-/* Muito pequeno (ex.: old phones) */
-@media (max-width: 400px) {
-  html { font-size: 14px; }
-  .feature-image1 img { max-width: 180px; }
-  .objective-container { padding: 8px; font-size: 0.95rem; }
+  .container1 {
+    flex-direction: column; /* Empilha o logo e o menu */
+    height: auto; /* Altura se ajusta ao conteúdo */
+    gap: 15px; /* Espaço entre o logo e o menu */
+  }
+
+  .logo img {
+      height: 60px; /* Reduz o logo em telas menores */
+  }
+
+  .container {
+    /* Alinhamento justificado pode criar espaços ruins em telas estreitas */
+    text-align: left;
+  }
 }
